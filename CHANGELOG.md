@@ -6,7 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to `YY.MM` versioning pinned to an
 [Arch Linux Archive](https://archive.archlinux.org/) snapshot.
 
-## [Unreleased]
+## [26.11.2] - 2026-11-28
+
+Corrective rebuild of 26.11 on the same Arch Linux Archive snapshot
+(`2026/11/06`).
 
 ### Fixed
 
@@ -476,7 +479,8 @@ Initial public alpha. Tag: `v0.1.0-alpha`. First commit with project skeleton.
 - `solera-diseno-tecnico.md`: authoritative technical design document.
 - `docs-privados/inventario-maquina.md`: package inventory from the developer's machine.
 
-[Unreleased]: https://github.com/calambrenet/solera/compare/v26.11.1...HEAD
+[Unreleased]: https://github.com/calambrenet/solera/compare/v26.11.2...HEAD
+[26.11.2]: https://github.com/calambrenet/solera/compare/v26.11.1...v26.11.2
 [26.11.1]: https://github.com/calambrenet/solera/compare/v26.11...v26.11.1
 [26.11]: https://github.com/calambrenet/solera/compare/v26.09.3...v26.11
 [26.09]: https://github.com/calambrenet/solera/compare/v26.08...v26.09
