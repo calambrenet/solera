@@ -114,10 +114,32 @@ def main():
             f"System Solera Update does not declare support for GNOME {shell_major}"
         )
 
-    _backup_stale_copy(system_metadata, shell_major)
+    had_stale_copy = _backup_stale_copy(system_metadata, shell_major)
+
+    # Only touch enabled-extensions/disabled-extensions when there is
+    # something concrete to migrate. A fresh install has neither a stale
+    # per-user copy nor solera-update forced into disabled-extensions, so
+    # skip the dconf read-modify-write entirely: on a brand new user,
+    # gsettings get can be the very first call of the session (this unit
+    # runs Before=gnome-session.target) and return an empty default instead
+    # of the solera.d system defaults if dconf/D-Bus isn't fully up yet.
+    # Writing that back would silently clobber the system defaults for
+    # every other extension with a permanent per-user override.
+    disabled = _get_extension_list("disabled-extensions")
+    needs_fixup = had_stale_copy or UUID in disabled
+
+    if not needs_fixup:
+        _write_marker()
+        print("solera-update-migration: nothing to migrate for this user")
+        return 0
 
     enabled = _get_extension_list("enabled-extensions")
-    disabled = _get_extension_list("disabled-extensions")
+    if not enabled:
+        raise RuntimeError(
+            "enabled-extensions read back empty while migrating a stale "
+            "Solera Update state; refusing to overwrite it"
+        )
+
     new_enabled = [item for item in enabled if item != UUID]
     new_enabled.append(UUID)
     new_disabled = [item for item in disabled if item != UUID]

@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to `YY.MM` versioning pinned to an
 [Arch Linux Archive](https://archive.archlinux.org/) snapshot.
 
+## [Unreleased]
+
+### Fixed
+
+- `solera-update-extension-migration.service` no longer touches
+  `enabled-extensions`/`disabled-extensions` on a fresh install. It ran
+  `Before=gnome-session.target` and could be the first `gsettings` call of
+  the session; if dconf/D-Bus wasn't fully up yet, the read of
+  `enabled-extensions` came back empty instead of the `solera.d` system
+  defaults, and the script wrote that empty-plus-`solera-update` list back as
+  a permanent per-user override — silently disabling `dash-to-dock`,
+  `blur-my-shell` and `compiz-alike-magic-lamp-effect` on first boot. The
+  script now only reads/writes those keys when there is an actual stale
+  per-user copy to migrate or `solera-update` was previously force-disabled;
+  a plain first boot just writes the done-marker and exits.
+
 ## [26.11.1] - 2026-11-07
 
 Corrective rebuild of 26.11 on the same Arch Linux Archive snapshot
