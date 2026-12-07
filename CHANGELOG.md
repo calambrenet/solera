@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to `YY.MM` versioning pinned to an
 [Arch Linux Archive](https://archive.archlinux.org/) snapshot.
 
+## [26.12.1] - 2026-12-07
+
+Corrective rebuild of 26.12 on the same Arch Linux Archive snapshot.
+
+### Fixed
+
+- **SoleraGlass**: the `v1.1.0` top-bar backdrop blur added in 26.12 shipped
+  too strong and conflicted with Blur my Shell's own panel blur. Tuned the
+  blur down to a subtle level (`radius=4`, `brightness=0.98`) and disabled
+  Blur my Shell's panel override by default, so SoleraGlass's own blur is
+  what's visible.
+
 ## [26.12] - 2026-12-07
 
 Tag: `v26.12`.
