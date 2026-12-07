@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to `YY.MM` versioning pinned to an
 [Arch Linux Archive](https://archive.archlinux.org/) snapshot.
 
+## [26.12] - 2026-12-07
+
+Tag: `v26.12`.
+
+### Added
+
+- **SoleraCapture**: native screenshot, annotation, OCR, scrolling-capture
+  and screen-recording suite for GNOME Shell 51+, inspired by HyprCapture.
+  Dual-process design (lightweight shell extension + on-demand GTK4/
+  Libadwaita UI, 0 MB idle overhead) with CLI tools
+  (`soleracapture-shot`/`-ocr`/`-record`). New package `soleracapture`
+  (own repo: `calambrenet/soleracapture`), added to `solera-meta`.
+- **SoleraGlass**: Solera's own GNOME Shell top-bar theme — transparent
+  "Liquid Glass" panel and right-aligned clock, fully self-contained (no
+  dependency on User Themes / Blur my Shell). First piece of Solera's own
+  visual identity (icons and a GTK theme are planned on top of it). New
+  package `gnome-shell-extension-solera-glass` (own repo:
+  `calambrenet/gnome-shell-extension-solera-glass`), added to `solera-meta`.
+
 ## [26.11.2] - 2026-11-28
 
 Corrective rebuild of 26.11 on the same Arch Linux Archive snapshot

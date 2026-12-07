@@ -56,6 +56,8 @@ PACKAGES=(
     gnome-shell-extension-blur-my-shell
     gnome-shell-extension-compiz-alike-magic-lamp-effect
     gnome-shell-extension-solera-update
+    gnome-shell-extension-solera-glass
+    soleracapture
     zsh-theme-powerlevel10k
     solera-bootcheck
     solera-config

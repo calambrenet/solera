@@ -1,0 +1,31 @@
+# Maintainer: José Luis Castro <info@soleralinux.org>
+#
+# gnome-shell-extension-solera-glass — tema visual propio de Solera: top bar
+# transparente estilo "Liquid Glass" y reloj alineado a la derecha, 100%
+# autocontenido (sin depender de User Themes / Blur my Shell / etc). Es la
+# base sobre la que construiremos el aspecto propio de Solera (iconos, tema
+# GTK...) en próximas iteraciones.
+#
+# El código vive en su propio repo (calambrenet/gnome-shell-extension-solera-
+# glass); aquí solo anclamos un tag e instalamos a nivel de sistema en
+# /usr/share/gnome-shell/extensions/, igual que el resto de extensiones de
+# Solera. La activación por defecto la hace solera-config (dconf override).
+
+pkgname=gnome-shell-extension-solera-glass
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Liquid Glass top bar theme and right-aligned clock for GNOME Shell — Solera Linux look and feel'
+arch=('any')
+url='https://github.com/calambrenet/gnome-shell-extension-solera-glass'
+license=('GPL-2.0-or-later')
+depends=('gnome-shell')
+_uuid='solera-glass@soleralinux.org'
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+
+    local extdir="$pkgdir/usr/share/gnome-shell/extensions/$_uuid"
+    install -Dm644 -t "$extdir" metadata.json extension.js stylesheet.css
+}
