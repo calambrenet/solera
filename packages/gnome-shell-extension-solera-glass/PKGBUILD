@@ -12,7 +12,7 @@
 # Solera. La activación por defecto la hace solera-config (dconf override).
 
 pkgname=gnome-shell-extension-solera-glass
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Liquid Glass top bar theme and right-aligned clock for GNOME Shell — Solera Linux look and feel'
 arch=('any')

@@ -5,6 +5,15 @@
 #
 # Las claves rounded-blur-found y settings-version no se incluyen aquí:
 # son state interno auto-gestionado por la extensión, no preferencias.
+#
+# panel.blur / panel.override-background van a 'false' desde la 26.12:
+# gnome-shell-extension-solera-glass ya aplica su propio Shell.BlurEffect
+# nativo a la barra superior (ver su extension.js). Si blur-my-shell
+# también actúa sobre #panel, su "override-background" sustituye el fondo
+# del panel por el suyo (brightness 0.6, bastante más oscuro) y pisa el
+# estilo de SoleraGlass — se ve "demasiado opaco" aunque SoleraGlass esté
+# funcionando correctamente. blur-my-shell sigue intacto en dash-to-dock,
+# appfolders y window-list.
 
 [org/gnome/shell/extensions/blur-my-shell/appfolder]
 brightness=0.6
@@ -18,6 +27,8 @@ static-blur=true
 style-dash-to-dock=0
 
 [org/gnome/shell/extensions/blur-my-shell/panel]
+blur=false
+override-background=false
 brightness=0.6
 sigma=30
 
